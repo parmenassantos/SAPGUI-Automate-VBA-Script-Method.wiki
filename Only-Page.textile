@@ -1,0 +1,262 @@
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            margin: 20px;
+        }
+
+        h1,
+        h2,
+        h3 {
+            color: #333;
+        }
+
+        h1 {
+            border-bottom: 2px solid #333;
+            padding-bottom: 5px;
+            margin-bottom: 20px;
+        }
+
+        h2 {
+            margin-top: 20px;
+            margin-bottom: 10px;
+        }
+
+        h3 {
+            margin-top: 15px;
+            margin-bottom: 10px;
+        }
+
+        pre {
+            background-color: #f4f4f4;
+            padding: 10px;
+            border-radius: 5px;
+            overflow-x: auto;
+        }
+
+        code {
+            font-family: "Courier New", Courier, monospace;
+        }
+
+        a {
+            color: #007bff;
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        hr {
+            border: 1px solid #ddd;
+            margin: 20px 0;
+        }
+
+        ul {
+            list-style-type: none;
+            padding: 0;
+        }
+
+        li {
+            margin-bottom: 5px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>SAPGUI-Automate-VBA-Script-Method - Comprehensive Wiki</h1>
+
+    <h2>Overview</h2>
+
+    <p><strong>Version:</strong> 2023-12-28<br>
+        <strong>Created by:</strong> Parmenas Santos<br>
+        <strong>Contact:</strong> <a href="mailto:parmenassantos@gmail.com">parmenassantos@gmail.com</a><br>
+        <strong>GitHub Repository:</strong> <a href="https://github.com/parmenassantos/SAPGUI-Auto-VBA-Method.git">SAPGUI-Automate-VBA-Script-Method</a></p>
+
+    <hr>
+
+    <h2>Introduction</h2>
+
+    <p>The SAPGUI Auto VBA Method is a powerful tool designed for automating interactions with SAPGUI using VBA (Visual Basic for Applications). Developed by Parmenas Santos, this method streamlines the automation of SAP transactions, enabling users to efficiently manage and execute tasks within the SAP environment.</p>
+
+    <hr>
+
+    <h2>Quick Start</h2>
+
+    <h3>Example Usage</h3>
+
+    <pre><code>
+    Sub Example()
+    Dim Session As Object
+    Set Session = uSession("LOGON_SAP", "TRANSACTION")
+    If Session Is Nothing Then
+        MsgBox "Session not found.", vbInformation, "SCRIPT: Error Onto Session Script"
+        Exit Sub
+    End If
+    End Sub
+    </code></pre>
+
+    <p>This example demonstrates how to use the <code>uSession</code> function to connect to a specific SAP system and transaction. It checks if the session is successfully established and displays a message if any issues arise.</p>
+
+    <hr>
+
+    <h2>Configuration</h2>
+
+    <h3>SAP Logon Path</h3>
+
+    <ul>
+        <li><strong>SAPLOGON:</strong> "C:\Program Files (x86)\SAP\FrontEnd\SapGui\saplogon.exe"</li>
+    </ul>
+
+    <h3>System Constants</h3>
+
+    <ul>
+        <li><strong>SYS1001:</strong> "SAPMSYST"</li>
+        <li><strong>SYS1002:</strong> "SAPLSMTR_NAVIGATION"</li>
+        <li><strong>SYS2001:</strong> "SESSION_MANAGER"</li>
+    </ul>
+
+    <h3>Maximum Sessions</h3>
+
+    <ul>
+        <li><strong>MaxSession:</strong> 6</li>
+    </ul>
+
+    <hr>
+
+    <h2>Constants</h2>
+
+    <h3>SAP Systems</h3>
+
+    <ul>
+        <li><strong>uECC:</strong> "1. ECC - Produção (DFP)"</li>
+        <li><strong>uEWM:</strong> "2. EWM - Produção (EWP)"</li>
+        <li><strong>uEvent:</strong> "3. Event - Produção (EMP)"</li>
+        <li><strong>uGRC:</strong> "4. GRC - Produção (NFP)"</li>
+        <li><strong>uBW:</strong> "5. BW - Produção (BWP)"</li>
+        <li><strong>uS4P:</strong> "6. S4P - Produção LATAM"</li>
+    </ul>
+
+    <h3>SAP Transactions</h3>
+
+    <h4>Transaction EWM</h4>
+
+    <ul>
+        <li><strong>MONITOR:</strong> "/n/scwm/mon"</li>
+        <li><strong>CONS_ESTORNO:</strong> "/n/DAFITI/EST_CONS"</li>
+    </ul>
+
+    <h4>Transaction ECC</h4>
+
+    <ul>
+        <li><strong>PRINTNF:</strong> "j1bnfe"</li>
+        <li><strong>ZMM017:</strong> "ZMM017"</li>
+        <li><strong>MIRO:</strong> "MIRO"</li>
+    </ul>
+
+    <hr>
+
+    <h2>Functions</h2>
+
+    <h3><code>SapGui() As Object</code></h3>
+
+    <p>Opens or sets SAPGUI as an Object.</p>
+
+    <h3><code>SapConnection(ByVal LOGONSAP As String) As Object</code></h3>
+
+    <p>Opens or sets an appropriate connection to use.</p>
+
+    <h3><code>uSession(ByVal LOGONSAP As String, Transaction As String) As Object</code></h3>
+
+    <p>Opens or sets an appropriate session.</p>
+
+    <h3><code>CheckCredentialsSaved(LOGONSAP As String) As Boolean</code></h3>
+
+    <p>Checks if SAP credentials are saved.</p>
+
+    <h3><code>SaveCredentials(LOGONSAP As String, uSession As Object)</code></h3>
+
+    <p>Saves SAP credentials.</p>
+
+    <h3><code>LoadCredentials(LOGONSAP As String, uSession As Object)</code></h3>
+
+    <p>Loads SAP credentials.</p>
+
+    <hr>
+
+    <h2>Installation</h2>
+
+    <ol>
+        <li>Clone this repository to your local machine:</li>
+    </ol>
+
+    <pre><code>git clone https://github.com/parmenassantos/SAPGUI-Auto-VBA-Method.git
+    </code></pre>
+
+    <ol start="2">
+        <li>Copy and paste the provided VBA code into your Excel macro or other VBA environment.</li>
+        <li>Customize the <code>uSession</code> function call as needed for your specific transactions.</li>
+        <li>Execute the macro to interact automatically with SAPGUI.</li>
+    </ol>
+
+    <hr>
+
+    <h2>Detailed Explanation</h2>
+
+    <h3><code>SapGui() As Object</code></h3>
+
+    <p>This function opens or sets SAPGUI as an object. It attempts to retrieve an existing SAPGUI instance; if not found, it launches SAP Logon.</p>
+
+    <h3><code>SapConnection(ByVal LOGONSAP As String) As Object</code></h3>
+
+    <p>This function opens or sets an appropriate connection for a specified SAP system. It interacts with the SAPGUI scripting engine to manage connections.</p>
+
+    <h3><code>uSession(ByVal LOGONSAP As String, Transaction As String) As Object</code></h3>
+
+    <p>This function opens or sets an appropriate session for a specified SAP system and transaction. It manages various scenarios, including existing sessions and connections.</p>
+
+    <h3><code>CheckCredentialsSaved(LOGONSAP As String) As Boolean</code></h3>
+
+    <p>This function checks if SAP credentials are saved on the local machine, allowing for a streamlined login process.</p>
+
+    <h3><code>SaveCredentials(LOGONSAP As String, uSession As Object)</code></h3>
+
+    <p>This function saves SAP credentials (username and password) to a file in the user's APPDATA directory.</p>
+
+    <h3><code>LoadCredentials(LOGONSAP As String, uSession As Object)</code></h3>
+
+    <p>This function loads SAP credentials from the saved file, populating the login fields in SAPGUI.</p>
+
+    <hr>
+
+    <h2>License</h2>
+
+    <p>This project is licensed under the MIT License - see the <a href="LICENSE">LICENSE</a> file for details.</p>
+
+    <hr>
+
+    <h2>Contribution</h2>
+
+    <p>Contributions are welcome! Feel free to open issues or submit pull requests.</p>
+
+    <hr>
+
+    <h2>Contact</h2>
+
+    <p>For more information, contact Parmenas Santos: <a href="mailto:parmenassantos@gmail.com">parmenassantos@gmail.com</a></p>
+
+    <p><a href="https://github.com/parmenassantos/SAPGUI-Auto-VBA-Method.git">GitHub Repository</a></p>
+
+    <hr>
+
+    <h2>Enjoy automating your SAPGUI interactions!</h2>
+
+</body>
+
+</html>
