@@ -149,7 +149,6 @@
 
     <ul>
         <li><strong>MONITOR:</strong> "/n/scwm/mon"</li>
-        <li><strong>CONS_ESTORNO:</strong> "/n/DAFITI/EST_CONS"</li>
     </ul>
 
     <h4>Transaction ECC</h4>
